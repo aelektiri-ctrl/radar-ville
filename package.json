@@ -1,0 +1,12 @@
+{
+  "name": "radar-ville",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scanner de ville, détecteur de manques, prévisionnel, prospection et promotion — PWA zéro infra lourde.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "salve": "node scripts/salve.mjs"
+  }
+}

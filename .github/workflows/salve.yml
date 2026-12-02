@@ -1,0 +1,49 @@
+name: Salve
+run-name: ${{ inputs.task }} · ${{ inputs.run_key }}
+on:
+  workflow_dispatch:
+    inputs:
+      task: { description: "scan | grossistes | prospection | envoi", required: true, type: choice, options: [scan, grossistes, prospection, envoi] }
+      run_key: { description: "Clé de suivi", required: true, type: string }
+      payload: { description: "Paramètres JSON", required: false, type: string, default: "{}" }
+permissions:
+  contents: write
+concurrency:
+  group: salve-${{ inputs.run_key }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Exécuter la salve
+        run: node scripts/salve.mjs
+        env:
+          TASK: ${{ inputs.task }}
+          RUN_KEY: ${{ inputs.run_key }}
+          PAYLOAD: ${{ inputs.payload }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_NAME: ${{ secrets.SENDER_NAME }}
+      - name: Publier le résultat sur la branche « salves »
+        env:
+          RUN_KEY: ${{ inputs.run_key }}
+        run: |
+          set -e
+          mkdir -p /tmp/out && cp "results/${RUN_KEY}.json" /tmp/out/
+          git config user.name "market-radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub && git init -q && git remote add origin "$(cd "$GITHUB_WORKSPACE" && git remote get-url origin)"
+            git config http.https://github.com/.extraheader "$(cd "$GITHUB_WORKSPACE" && git config --get http.https://github.com/.extraheader)"
+            if git fetch -q --depth 1 origin salves; then git checkout -q -B salves FETCH_HEAD; else git checkout -q --orphan salves; fi
+            mkdir -p results && cp /tmp/out/*.json results/
+            git add results && git commit -qm "résultat ${RUN_KEY}" && git push -q origin salves && exit 0
+            sleep $((i * 3))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "salve-${{ inputs.run_key }}", path: results/, if-no-files-found: ignore, retention-days: 30 }

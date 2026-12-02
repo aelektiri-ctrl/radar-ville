@@ -1,0 +1,7 @@
+{
+  "appId": "fr.marketradar.app",
+  "appName": "Market Radar",
+  "webDir": "public",
+  "server": { "url": "https://market-radar-indexhtml-46fc.vercel.app", "cleartext": false },
+  "android": { "backgroundColor": "#090d16" }
+}

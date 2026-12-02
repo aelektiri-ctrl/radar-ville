@@ -1,0 +1,8 @@
+node_modules
+.vercel
+.env*
+android
+ios
+src-tauri/target
+src-tauri/gen
+*.apk

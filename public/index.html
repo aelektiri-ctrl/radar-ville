@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="Scanner de ville, détecteur de manques, prévisionnel 3 ans, prospection et promotion — données officielles françaises en direct.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Market Radar">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="modulepreload" href="/js/app.js">
+  <title>Market Radar</title>
+</head>
+<body>
+  <div id="app">
+    <header class="top"><div class="brand"><img src="/icons/icon.svg" alt="" width="34" height="34"><div><b>MARKET RADAR</b><span id="title">Scanner</span></div></div><span class="tag">MASTER</span></header>
+    <div id="offline" class="banner" hidden>Hors ligne — les derniers résultats restent consultables.</div>
+    <button id="update" class="banner upd" hidden>Nouvelle version disponible — touche pour mettre à jour</button>
+    <main id="main"><div class="card mut">Chargement…</div></main>
+    <nav id="nav"></nav>
+  </div>
+  <div id="toasts"></div>
+  <div id="print-root"></div>
+  <noscript>Active JavaScript pour utiliser Market Radar.</noscript>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
